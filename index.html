@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Math Fun</title>
+
+    <link
+    rel="stylesheet"
+    href="style.css"
+    >
+
+    <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap"
+    rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+    <!-- =========================
+         TOP SECTION
+    ========================= -->
+
+    <div class="top">
+
+        <h1>
+            Math Fun! 🎉
+        </h1>
+
+        <p>
+            Learn math with pictures!
+        </p>
+
+        <!-- TABS -->
+
+        <div class="tabs">
+
+            <button
+            class="active"
+            id="calculatorTab"
+            >
+                Calculator
+            </button>
+
+            <button
+            id="practiceTab"
+            >
+                Practice Mode
+            </button>
+
+            <button
+            id="gameTab"
+            >
+                🎈 Math PlayZone
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         CALCULATOR SECTION
+    ========================= -->
+
+    <div
+    class="main-container"
+    id="calculatorSection"
+    >
+
+        <!-- CALCULATOR -->
+
+        <div class="calculator-box">
+
+            <!-- DISPLAY -->
+
+            <div
+            class="display"
+            id="display"
+            >
+                0
+            </div>
+
+            <!-- BUTTON GRID -->
+
+            <div class="calculator-grid">
+
+                <!-- TOP BUTTONS -->
+
+                <button
+                class="top-btn clear"
+                onclick="clearDisplay()"
+                >
+                    AC
+                </button>
+
+                <button
+                class="top-btn"
+                >
+                    %
+                </button>
+
+                <button
+                class="top-btn"
+                onclick="backspace()"
+                >
+                    ⌫
+                </button>
+
+                <button
+                class="operator"
+                onclick="appendOperator('/')"
+                >
+                    ➗
+                </button>
+
+                <!-- ROW -->
+
+                <button
+                class="number"
+                onclick="appendNumber('7')"
+                >
+                    7
+                </button>
+
+                <button
+                class="number"
+                onclick="appendNumber('8')"
+                >
+                    8
+                </button>
+
+                <button
+                class="number"
+                onclick="appendNumber('9')"
+                >
+                    9
+                </button>
+
+                <button
+                class="operator"
+                onclick="appendOperator('*')"
+                >
+                    ✖️
+                </button>
+
+                <!-- ROW -->
+
+                <button
+                class="number"
+                onclick="appendNumber('4')"
+                >
+                    4
+                </button>
+
+                <button
+                class="number"
+                onclick="appendNumber('5')"
+                >
+                    5
+                </button>
+
+                <button
+                class="number"
+                onclick="appendNumber('6')"
+                >
+                    6
+                </button>
+
+                <button
+                class="operator"
+                onclick="appendOperator('-')"
+                >
+                    ➖
+                </button>
+
+                <!-- ROW -->
+
+                <button
+                class="number"
+                onclick="appendNumber('1')"
+                >
+                    1
+                </button>
+
+                <button
+                class="number"
+                onclick="appendNumber('2')"
+                >
+                    2
+                </button>
+
+                <button
+                class="number"
+                onclick="appendNumber('3')"
+                >
+                    3
+                </button>
+
+                <button
+                class="operator"
+                onclick="appendOperator('+')"
+                >
+                    ➕
+                </button>
+
+                <!-- LAST ROW -->
+
+                <button
+                class="number"
+                onclick="appendNumber('00')"
+                >
+                    00
+                </button>
+
+                <button
+                class="number"
+                onclick="appendNumber('0')"
+                >
+                    0
+                </button>
+
+                <button
+                class="number"
+                onclick="appendNumber('.')"
+                >
+                    .
+                </button>
+
+                <button
+                class="equal"
+                onclick="calculate()"
+                >
+                    🟢
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+             COUNT WITH ME
+        ========================= -->
+
+        <div class="count-box">
+
+            <h2>
+                Count with me!
+            </h2>
+
+            <div
+            id="imageContainer"
+            ></div>
+
+            <div class="total-box">
+
+                🌟 Total:
+                <span id="total">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         PRACTICE SECTION
+    ========================= -->
+
+    <div
+    class="practice-container"
+    id="practiceSection"
+    style="display:none;"
+    >
+
+        <h2>
+            Practice Mode 🎯
+        </h2>
+
+        <div class="practice-card">
+
+            <!-- LEVEL -->
+
+            <h3 id="levelText">
+                Level 1
+            </h3>
+
+            <!-- DIFFICULTY -->
+
+            <div class="difficulty-buttons">
+
+                <button
+                onclick="setDifficulty('easy')"
+                >
+                    Easy
+                </button>
+
+                <button
+                onclick="setDifficulty('medium')"
+                >
+                    Medium
+                </button>
+
+                <button
+                onclick="setDifficulty('hard')"
+                >
+                    Hard
+                </button>
+
+            </div>
+
+            <!-- TIMER -->
+
+            <div class="timer-container">
+
+                <div class="timer-bar">
+
+                    <div
+                    class="timer-progress"
+                    id="timerProgress"
+                    ></div>
+
+                </div>
+
+                <h3>
+
+                    ⏱ Time Left:
+                    <span id="timer">
+                        10
+                    </span>s
+
+                </h3>
+
+            </div>
+
+            <!-- STORY MODE -->
+
+            <div class="story-box">
+
+                <div
+                class="story-character"
+                id="storyCharacter"
+                >
+                    🐰
+                </div>
+
+                <div
+                class="story-text"
+                id="storyText"
+                >
+                    Help Bunny collect carrots 🥕
+                </div>
+
+                <div class="story-progress">
+
+                    <div class="carrot-track">
+
+                        <div
+                        class="carrot-fill"
+                        id="carrotFill"
+                        ></div>
+
+                    </div>
+
+                    <div class="carrot-count">
+
+                        🥕
+                        <span id="carrotCount">
+                            0
+                        </span>
+                        /10
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- QUESTION -->
+
+            <div
+            class="question"
+            id="question"
+            >
+                1 + 2 = ?
+            </div>
+
+            <!-- INPUT -->
+
+            <input
+            type="number"
+            id="answerInput"
+            placeholder="Enter Answer"
+            >
+
+            <!-- BUTTON -->
+
+            <button
+            class="submit-btn"
+            onclick="checkAnswer()"
+            >
+                Submit Answer
+            </button>
+
+            <!-- SCORE -->
+
+            <div class="score-box">
+
+                ⭐ Score:
+                <span id="score">
+                    0
+                </span>
+
+            </div>
+
+            <!-- MASCOT -->
+
+            <div
+            class="mascot-box"
+            id="mascotBox"
+            >
+
+                <div
+                class="mascot-face"
+                id="mascotFace"
+                >
+                    🐻
+                </div>
+
+                <div
+                class="mascot-text"
+                id="mascotText"
+                >
+                    Let's learn math!
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         GAME SECTION
+    ========================= -->
+
+    <div
+    class="game-container"
+    id="gameSection"
+    style="display:none;"
+    >
+
+        <h2 class="game-title">
+            🎈 Math PlayZone
+        </h2>
+
+        <div class="game-card">
+
+            <!-- QUESTION -->
+
+            <div
+            class="game-question"
+            id="gameQuestion"
+            >
+                2 + 3 = ?
+            </div>
+
+            <!-- BALLOONS -->
+
+            <div
+            class="balloon-area"
+            id="balloonArea"
+            >
+
+            </div>
+
+            <!-- SCORE -->
+
+            <div class="game-score">
+
+                ⭐ Score:
+                <span id="gameScore">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         POPUP
+    ========================= -->
+
+    <div
+    class="popup hidden"
+    id="popup"
+    >
+
+        <div class="popup-content">
+
+            <div class="medal">
+                🏅
+            </div>
+
+            <h2>
+                Great Job!
+            </h2>
+
+            <p>
+                You solved correctly 🎉
+            </p>
+
+            <button
+          class="continue-btn"
+          onclick="closePopup()"
+          >
+              🚀 Continue Learning
+          </button>
+
+        </div>
+
+    </div>
+
+<!-- =========================
+     PARENT FEEDBACK SECTION
+========================= -->
+
+<div class="feedback-section">
+
+    <div class="feedback-card">
+
+        <h2>
+            💌 Parent Feedback
+        </h2>
+
+        <p class="feedback-text">
+
+            We love hearing how your kids enjoy
+            <span>Math Fun!</span> 🎉
+
+            Share your child’s learning experience,
+            improvement in math,
+            and favorite activities with us.
+
+        </p>
+
+        <form
+        action="https://formsubmit.co/sandhyabacchewar50@gmail.com"
+        method="POST"
+        class="feedback-form"
+        >
+
+            <!-- DISABLE CAPTCHA -->
+
+            <input
+            type="hidden"
+            name="_captcha"
+            value="false"
+            >
+
+            <!-- SUBJECT -->
+
+            <input
+            type="hidden"
+            name="_subject"
+            value="New Parent Review From Math Fun!"
+            >
+
+            <!-- NAME -->
+
+            <input
+            type="text"
+            name="Parent Name"
+            placeholder="👨‍👩‍👧 Parent Name"
+            required
+            >
+
+            <!-- EMAIL -->
+
+            <input
+            type="email"
+            name="Email"
+            placeholder="📧 Your Email"
+            required
+            >
+
+            <!-- MESSAGE -->
+
+            <textarea
+            name="Message"
+            placeholder="✨ Tell us how your child enjoys Math Fun!"
+            required
+            ></textarea>
+
+            <!-- BUTTON -->
+
+            <button type="submit">
+
+                🚀 Send Feedback
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+    <!-- =========================
+         AUDIO
+    ========================= -->
+
+    <audio id="clickSound">
+
+        <source
+        src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"
+        >
+
+    </audio>
+
+    <audio id="successSound">
+
+        <source
+        src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3"
+        >
+
+    </audio>
+
+<!-- =========================
+     GAME WARNING
+========================= -->
+
+<div id="warningBox">
+    Hurry Up!
+</div>
+
+<!-- GAME SOUNDS -->
+
+<audio id="popSound">
+    <source src="https://assets.mixkit.co/active_storage/sfx/270/270-preview.mp3">
+</audio>
+
+<audio id="wrongSound">
+    <source src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3">
+</audio>
+
+<audio id="warningSound">
+    <source src="https://assets.mixkit.co/active_storage/sfx/1004/1004-preview.mp3">
+</audio>
+
+
+    <!-- JS -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
